@@ -1,0 +1,3781 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "overview",
+      "title": "数据总览",
+      "subtitle": "与网页后台共用数据和权限",
+      "symbol": "chart.bar",
+      "read_operation": "summary",
+      "rows_key": "recent_logs",
+      "columns": [],
+      "actions": []
+    },
+    {
+      "id": "apps",
+      "title": "应用管理",
+      "read_operation": "apps",
+      "rows_key": "apps",
+      "columns": [
+        {
+          "key": "name",
+          "title": "名称"
+        },
+        {
+          "key": "code",
+          "title": "应用标识"
+        },
+        {
+          "key": "app_version",
+          "title": "版本"
+        },
+        {
+          "key": "license_count",
+          "title": "卡密数量"
+        }
+      ],
+      "actions": [
+        "app_save",
+        "app_config_download",
+        "app_maintenance",
+        "app_lifecycle"
+      ],
+      "subtitle": "创建、编辑、配置导出与维护",
+      "symbol": "square.stack.3d.up"
+    },
+    {
+      "id": "cards",
+      "title": "卡密管理",
+      "read_operation": "licenses",
+      "rows_key": "items",
+      "columns": [
+        {
+          "key": "code",
+          "title": "卡密"
+        },
+        {
+          "key": "app_name",
+          "title": "所属应用"
+        },
+        {
+          "key": "status",
+          "title": "状态"
+        },
+        {
+          "key": "device_id",
+          "title": "设备码"
+        },
+        {
+          "key": "activated_at",
+          "title": "激活时间"
+        },
+        {
+          "key": "expires_at",
+          "title": "到期时间"
+        },
+        {
+          "key": "created_at",
+          "title": "生成时间"
+        },
+        {
+          "key": "note",
+          "title": "备注"
+        }
+      ],
+      "actions": [
+        "generate",
+        "license_code",
+        "license_update",
+        "license_batch",
+        "license_search",
+        "card_import"
+      ],
+      "subtitle": "生成、搜索、导入、状态与批量管理",
+      "symbol": "key"
+    },
+    {
+      "id": "announcements",
+      "title": "应用公告",
+      "read_operation": "apps",
+      "rows_key": "apps",
+      "columns": [
+        {
+          "key": "name",
+          "title": "应用"
+        },
+        {
+          "key": "announcement.title",
+          "title": "公告标题"
+        },
+        {
+          "key": "announcement.content",
+          "title": "公告内容"
+        }
+      ],
+      "actions": [
+        "app_save"
+      ],
+      "subtitle": "编辑对应应用的弹窗公告与内容",
+      "symbol": "megaphone"
+    },
+    {
+      "id": "agents",
+      "title": "代理管理",
+      "read_operation": "agent_list",
+      "rows_key": "agents",
+      "columns": [
+        {
+          "key": "username",
+          "title": "代理账号"
+        },
+        {
+          "key": "level",
+          "title": "等级"
+        },
+        {
+          "key": "parent_name",
+          "title": "上级"
+        },
+        {
+          "key": "balance",
+          "title": "余额"
+        },
+        {
+          "key": "card_count",
+          "title": "制卡数"
+        },
+        {
+          "key": "enabled",
+          "title": "状态"
+        }
+      ],
+      "actions": [
+        "agent_create",
+        "agent_update",
+        "agent_recharge",
+        "agent_wallet_logs",
+        "agent_freeze_cards",
+        "agent_delete"
+      ],
+      "symbol": "person.2"
+    },
+    {
+      "id": "balance_cards",
+      "title": "余额充值卡",
+      "read_operation": "balance_cards",
+      "rows_key": "cards",
+      "columns": [
+        {
+          "key": "code_hint",
+          "title": "充值卡"
+        },
+        {
+          "key": "amount",
+          "title": "面额"
+        },
+        {
+          "key": "status",
+          "title": "状态"
+        },
+        {
+          "key": "used_by_name",
+          "title": "使用代理"
+        }
+      ],
+      "actions": [
+        "balance_card_generate",
+        "balance_card_codes",
+        "balance_card_toggle"
+      ],
+      "symbol": "creditcard"
+    },
+    {
+      "id": "agent_records",
+      "title": "制卡与充值记录",
+      "read_operation": "agent_records",
+      "rows_key": "records",
+      "columns": [
+        {
+          "key": "created_at",
+          "title": "时间"
+        },
+        {
+          "key": "agent_name",
+          "title": "代理"
+        },
+        {
+          "key": "type_label",
+          "title": "类型"
+        },
+        {
+          "key": "detail",
+          "title": "说明"
+        },
+        {
+          "key": "operator",
+          "title": "操作人"
+        },
+        {
+          "key": "change",
+          "title": "金额变动"
+        },
+        {
+          "key": "balance_after",
+          "title": "变动后余额"
+        }
+      ],
+      "actions": [
+        "agent_card_stats"
+      ],
+      "symbol": "list.bullet.rectangle"
+    },
+    {
+      "id": "agent_pricing",
+      "title": "代理价格",
+      "read_operation": "agent_pricing",
+      "rows_key": null,
+      "columns": [],
+      "actions": [
+        "agent_pricing_save"
+      ],
+      "subtitle": "平台统一价与各代理专属价",
+      "symbol": "tag"
+    },
+    {
+      "id": "blacklist",
+      "title": "设备黑名单",
+      "read_operation": "device_blacklist",
+      "rows_key": "items",
+      "columns": [
+        {
+          "key": "device_id",
+          "title": "设备码"
+        },
+        {
+          "key": "app_name",
+          "title": "所属应用"
+        },
+        {
+          "key": "note",
+          "title": "备注"
+        },
+        {
+          "key": "created_at",
+          "title": "加入时间"
+        }
+      ],
+      "actions": [
+        "blacklist_save",
+        "blacklist_remove"
+      ],
+      "symbol": "person.crop.circle.badge.xmark"
+    },
+    {
+      "id": "devices",
+      "title": "在线设备",
+      "read_operation": "devices",
+      "rows_key": "items",
+      "columns": [
+        {
+          "key": "device_id",
+          "title": "设备码"
+        },
+        {
+          "key": "app_name",
+          "title": "所属应用"
+        },
+        {
+          "key": "ip",
+          "title": "IP地址"
+        },
+        {
+          "key": "auth_source",
+          "title": "授权来源"
+        },
+        {
+          "key": "last_seen_at",
+          "title": "最后在线"
+        },
+        {
+          "key": "lease_expires_at",
+          "title": "授权凭证到期"
+        }
+      ],
+      "actions": [],
+      "symbol": "iphone"
+    },
+    {
+      "id": "dylib",
+      "title": "生成验证 dylib",
+      "read_operation": "dylib_build_info",
+      "rows_key": null,
+      "columns": [],
+      "actions": [
+        "dylib_build",
+        "dylib_build_status",
+        "dylib_download"
+      ],
+      "subtitle": "原生生成并分享独立验证动态库",
+      "symbol": "shippingbox"
+    },
+    {
+      "id": "card_maintenance",
+      "title": "卡密维护",
+      "read_operation": "card_maint_stats",
+      "rows_key": null,
+      "columns": [],
+      "actions": [
+        "card_purge_expired"
+      ],
+      "symbol": "wrench.and.screwdriver"
+    },
+    {
+      "id": "security",
+      "title": "系统设置",
+      "read_operation": "security_state",
+      "rows_key": null,
+      "columns": [],
+      "actions": [
+        "security_save",
+        "admin_password_change"
+      ],
+      "subtitle": "IP 白名单、二级密码、访问密钥",
+      "symbol": "lock.shield"
+    },
+    {
+      "id": "logs",
+      "title": "操作日志",
+      "read_operation": "logs",
+      "rows_key": "items",
+      "columns": [
+        {
+          "key": "action",
+          "title": "操作"
+        },
+        {
+          "key": "detail",
+          "title": "详情"
+        },
+        {
+          "key": "username",
+          "title": "操作人"
+        },
+        {
+          "key": "created_at",
+          "title": "时间"
+        }
+      ],
+      "actions": [],
+      "symbol": "clock.arrow.circlepath"
+    },
+    {
+      "id": "versions",
+      "title": "版本更新",
+      "subtitle": "与网页后台共用数据和权限",
+      "symbol": "arrow.up.circle",
+      "read_operation": "app_update_policy",
+      "rows_key": "apps",
+      "columns": [
+        {
+          "key": "name",
+          "title": "应用"
+        },
+        {
+          "key": "app_id",
+          "title": "应用标识"
+        },
+        {
+          "key": "app_version",
+          "title": "当前版本"
+        },
+        {
+          "key": "force_update",
+          "title": "强制更新"
+        }
+      ],
+      "actions": [
+        "app_update_policy_save"
+      ]
+    },
+    {
+      "id": "remote_values",
+      "title": "云端参数",
+      "subtitle": "与网页后台共用数据和权限",
+      "symbol": "cloud",
+      "read_operation": "remote_values",
+      "rows_key": "items",
+      "columns": [
+        {
+          "key": "app_name",
+          "title": "应用"
+        },
+        {
+          "key": "key",
+          "title": "参数名"
+        },
+        {
+          "key": "value_type",
+          "title": "类型"
+        },
+        {
+          "key": "enabled",
+          "title": "状态"
+        },
+        {
+          "key": "byte_size",
+          "title": "大小"
+        },
+        {
+          "key": "updated_at",
+          "title": "更新时间"
+        }
+      ],
+      "actions": [
+        "remote_value_save",
+        "remote_value_update",
+        "remote_value_batch_preview",
+        "remote_value_batch"
+      ]
+    },
+    {
+      "id": "baseline",
+      "title": "安全基线采集",
+      "subtitle": "与网页后台共用数据和权限",
+      "symbol": "checkmark.shield",
+      "read_operation": "binary_integrity_overview",
+      "rows_key": "apps",
+      "columns": [
+        {
+          "key": "name",
+          "title": "应用"
+        },
+        {
+          "key": "app_version",
+          "title": "当前版本"
+        },
+        {
+          "key": "mode",
+          "title": "文件哈希模式"
+        },
+        {
+          "key": "approved_count",
+          "title": "已批准"
+        },
+        {
+          "key": "pending_count",
+          "title": "待批准"
+        }
+      ],
+      "actions": [
+        "binary_integrity",
+        "binary_integrity_capture",
+        "integrity_baseline_confirm",
+        "integrity_update_begin"
+      ]
+    },
+    {
+      "id": "guard",
+      "title": "守卫指纹校验",
+      "subtitle": "与网页后台共用数据和权限",
+      "symbol": "shield",
+      "read_operation": "guard_integrity",
+      "rows_key": "releases",
+      "columns": [
+        {
+          "key": "app_version",
+          "title": "版本"
+        },
+        {
+          "key": "build_id",
+          "title": "构建标识"
+        },
+        {
+          "key": "arch",
+          "title": "架构"
+        },
+        {
+          "key": "approved",
+          "title": "审批状态"
+        },
+        {
+          "key": "report_count",
+          "title": "上报次数"
+        },
+        {
+          "key": "last_seen_at",
+          "title": "最后上报"
+        }
+      ],
+      "actions": [
+        "guard_integrity_save",
+        "guard_integrity_capture",
+        "guard_integrity_confirm",
+        "guard_integrity_release_delete",
+        "integrity_update_begin"
+      ]
+    },
+    {
+      "id": "binary",
+      "title": "文件完整性",
+      "subtitle": "与网页后台共用数据和权限",
+      "symbol": "doc.badge.gearshape",
+      "read_operation": "binary_integrity",
+      "rows_key": "releases",
+      "columns": [
+        {
+          "key": "image_name",
+          "title": "文件"
+        },
+        {
+          "key": "app_version",
+          "title": "版本"
+        },
+        {
+          "key": "scope",
+          "title": "校验范围"
+        },
+        {
+          "key": "arch",
+          "title": "架构"
+        },
+        {
+          "key": "approved",
+          "title": "审批状态"
+        },
+        {
+          "key": "report_count",
+          "title": "上报次数"
+        }
+      ],
+      "actions": [
+        "binary_integrity_save",
+        "binary_integrity_capture",
+        "integrity_baseline_confirm",
+        "binary_integrity_release_delete",
+        "binary_integrity_ci_key_save",
+        "binary_integrity_ci_import"
+      ]
+    },
+    {
+      "id": "trust",
+      "title": "服务器证书",
+      "subtitle": "与网页后台共用数据和权限",
+      "symbol": "lock.shield",
+      "read_operation": "trust_policy",
+      "rows_key": "",
+      "columns": [],
+      "actions": [
+        "trust_policy_probe",
+        "trust_policy_save"
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "云函数",
+      "subtitle": "与网页后台共用数据和权限",
+      "symbol": "function",
+      "read_operation": "cloud_functions",
+      "rows_key": "items",
+      "columns": [
+        {
+          "key": "name",
+          "title": "函数名"
+        },
+        {
+          "key": "title",
+          "title": "名称"
+        },
+        {
+          "key": "kind",
+          "title": "来源"
+        },
+        {
+          "key": "app_name",
+          "title": "应用"
+        },
+        {
+          "key": "updated_at",
+          "title": "更新时间"
+        }
+      ],
+      "actions": [
+        "cloud_function_metadata",
+        "cloud_function_auto_prepare",
+        "cloud_function_definition",
+        "cloud_function_definition_save",
+        "cloud_function_definition_delete",
+        "cloud_function_definition_restore",
+        "cloud_function_save",
+        "cloud_function_test"
+      ]
+    },
+    {
+      "id": "auto_ban",
+      "title": "自动封禁",
+      "subtitle": "与网页后台共用数据和权限",
+      "symbol": "hand.raised",
+      "read_operation": "auto_ban_policy",
+      "rows_key": "apps",
+      "columns": [
+        {
+          "key": "name",
+          "title": "应用"
+        },
+        {
+          "key": "auto_ban",
+          "title": "自动封禁"
+        },
+        {
+          "key": "guard_mode",
+          "title": "守卫模式"
+        },
+        {
+          "key": "approved_guard_count",
+          "title": "正式基线"
+        },
+        {
+          "key": "auto_ban_ready",
+          "title": "封禁条件"
+        }
+      ],
+      "actions": [
+        "auto_ban_policy_save"
+      ]
+    },
+    {
+      "id": "whitelist",
+      "title": "模块白名单",
+      "subtitle": "与网页后台共用数据和权限",
+      "symbol": "list.bullet.rectangle",
+      "read_operation": "module_whitelist",
+      "rows_key": "apps",
+      "columns": [
+        {
+          "key": "name",
+          "title": "应用"
+        },
+        {
+          "key": "app_id",
+          "title": "应用标识"
+        }
+      ],
+      "actions": [
+        "module_whitelist_save"
+      ]
+    },
+    {
+      "id": "wallet_accounts",
+      "title": "代理账户",
+      "symbol": "person.crop.rectangle",
+      "read_operation": "agent_list",
+      "rows_key": "agents",
+      "columns": [
+        {
+          "key": "username",
+          "title": "代理账号"
+        },
+        {
+          "key": "level",
+          "title": "等级"
+        },
+        {
+          "key": "balance",
+          "title": "可用余额"
+        },
+        {
+          "key": "enabled",
+          "title": "状态"
+        }
+      ],
+      "actions": [
+        "agent_recharge",
+        "agent_update",
+        "agent_create"
+      ]
+    },
+    {
+      "id": "wallet_ledger",
+      "title": "余额流水",
+      "symbol": "list.bullet.rectangle",
+      "read_operation": "agent_records",
+      "rows_key": "records",
+      "columns": [
+        {
+          "key": "created_at",
+          "title": "时间"
+        },
+        {
+          "key": "agent_name",
+          "title": "代理账号"
+        },
+        {
+          "key": "type_label",
+          "title": "类型"
+        },
+        {
+          "key": "detail",
+          "title": "说明"
+        },
+        {
+          "key": "operator",
+          "title": "操作人"
+        },
+        {
+          "key": "change",
+          "title": "金额变动"
+        },
+        {
+          "key": "balance_after",
+          "title": "变动后余额"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "agent_card_stats",
+      "title": "代理卡密统计",
+      "symbol": "chart.bar",
+      "read_operation": "agent_card_stats",
+      "rows_key": "rows",
+      "columns": [
+        {
+          "key": "agent_name",
+          "title": "代理"
+        },
+        {
+          "key": "level",
+          "title": "等级"
+        },
+        {
+          "key": "made",
+          "title": "制作张数"
+        },
+        {
+          "key": "activated",
+          "title": "激活张数"
+        }
+      ],
+      "actions": []
+    }
+  ],
+  "operations": {
+    "account_profile": {
+      "title": "当前账号资料",
+      "mutation": false,
+      "danger": false,
+      "fields": [],
+      "feature": null
+    },
+    "account_profile_save": {
+      "title": "保存头像",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "avatar_jpeg",
+          "title": "JPEG 头像",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "feature": null
+    },
+    "app_detail": {
+      "title": "app detail",
+      "mutation": false,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        }
+      ],
+      "feature": null
+    },
+    "agent_detail": {
+      "title": "agent detail",
+      "mutation": false,
+      "danger": false,
+      "fields": [
+        {
+          "key": "agent_id",
+          "title": "代理 ID",
+          "type": "int",
+          "required": true
+        }
+      ],
+      "feature": null
+    },
+    "license_detail": {
+      "title": "license detail",
+      "mutation": false,
+      "danger": false,
+      "fields": [
+        {
+          "key": "id",
+          "title": "卡密 ID",
+          "type": "int",
+          "required": true
+        }
+      ],
+      "feature": null
+    },
+    "entitlement": {
+      "title": "授权套餐",
+      "mutation": false,
+      "danger": false,
+      "fields": [],
+      "feature": null
+    },
+    "feature_one_click": {
+      "title": "feature one click",
+      "mutation": false,
+      "danger": false,
+      "fields": [],
+      "feature": "one_click"
+    },
+    "feature_obfuscation": {
+      "title": "feature obfuscation",
+      "mutation": false,
+      "danger": false,
+      "fields": [],
+      "feature": "obfuscation"
+    },
+    "feature_binary_integrity": {
+      "title": "feature binary integrity",
+      "mutation": false,
+      "danger": false,
+      "fields": [],
+      "feature": "binary_integrity"
+    },
+    "engine_upload_start": {
+      "title": "engine upload start",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "total_bytes",
+          "title": "total_bytes",
+          "type": "int",
+          "required": false
+        },
+        {
+          "key": "total_chunks",
+          "title": "total_chunks",
+          "type": "int",
+          "required": false
+        },
+        {
+          "key": "sha256",
+          "title": "sha256",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "feature": null
+    },
+    "engine_upload_chunk": {
+      "title": "engine upload chunk",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "upload_id",
+          "title": "upload_id",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "index",
+          "title": "index",
+          "type": "int",
+          "required": false
+        },
+        {
+          "key": "chunk",
+          "title": "chunk",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "feature": null
+    },
+    "engine_job_create": {
+      "title": "engine job create",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "engine",
+          "title": "引擎类型",
+          "type": "select",
+          "required": true,
+          "options": [
+            {
+              "value": "one_click",
+              "label": "one_click"
+            },
+            {
+              "value": "obfuscation",
+              "label": "obfuscation"
+            },
+            {
+              "value": "combined",
+              "label": "combined"
+            }
+          ]
+        },
+        {
+          "key": "payload",
+          "title": "源码载荷",
+          "type": "object",
+          "required": true,
+          "default": {}
+        },
+        {
+          "key": "options",
+          "title": "处理选项",
+          "type": "object",
+          "required": false,
+          "default": {}
+        },
+        {
+          "key": "idempotency_key",
+          "title": "请求编号",
+          "type": "uuid",
+          "required": false
+        }
+      ],
+      "feature": null
+    },
+    "engine_job_create_upload": {
+      "title": "engine job create upload",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "upload_id",
+          "title": "upload_id",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "engine",
+          "title": "引擎类型",
+          "type": "select",
+          "required": true,
+          "options": [
+            {
+              "value": "one_click",
+              "label": "one_click"
+            },
+            {
+              "value": "obfuscation",
+              "label": "obfuscation"
+            },
+            {
+              "value": "combined",
+              "label": "combined"
+            }
+          ]
+        }
+      ],
+      "feature": null
+    },
+    "engine_job_status": {
+      "title": "engine job status",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "engine",
+          "title": "引擎类型",
+          "type": "select",
+          "required": true,
+          "options": [
+            {
+              "value": "one_click",
+              "label": "one_click"
+            },
+            {
+              "value": "obfuscation",
+              "label": "obfuscation"
+            },
+            {
+              "value": "combined",
+              "label": "combined"
+            }
+          ]
+        },
+        {
+          "key": "job_id",
+          "title": "任务 ID",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "feature": null
+    },
+    "engine_job_result": {
+      "title": "engine job result",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "engine",
+          "title": "引擎类型",
+          "type": "select",
+          "required": true,
+          "options": [
+            {
+              "value": "one_click",
+              "label": "one_click"
+            },
+            {
+              "value": "obfuscation",
+              "label": "obfuscation"
+            },
+            {
+              "value": "combined",
+              "label": "combined"
+            }
+          ]
+        },
+        {
+          "key": "job_id",
+          "title": "任务 ID",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "feature": null
+    },
+    "engine_job_cancel": {
+      "title": "engine job cancel",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "job_id",
+          "title": "任务 ID",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "engine",
+          "title": "引擎类型",
+          "type": "select",
+          "required": true,
+          "options": [
+            {
+              "value": "one_click",
+              "label": "one_click"
+            },
+            {
+              "value": "obfuscation",
+              "label": "obfuscation"
+            },
+            {
+              "value": "combined",
+              "label": "combined"
+            }
+          ]
+        }
+      ],
+      "feature": null
+    },
+    "summary": {
+      "title": "数据总览",
+      "mutation": false,
+      "danger": false,
+      "fields": [],
+      "feature": null
+    },
+    "dylib_build_info": {
+      "title": "验证 dylib 生成环境",
+      "mutation": false,
+      "danger": false,
+      "fields": [],
+      "feature": null
+    },
+    "dylib_build": {
+      "title": "生成验证 dylib",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "应用",
+          "type": "select",
+          "source": "apps",
+          "required": true,
+          "row_key": "id"
+        },
+        {
+          "key": "library_name",
+          "title": "验证库名称",
+          "type": "text",
+          "default": "LicenseVerify",
+          "required": true
+        },
+        {
+          "key": "delay_seconds",
+          "title": "启动弹窗延迟（秒）",
+          "type": "int",
+          "default": 5,
+          "required": true
+        },
+        {
+          "key": "request_id",
+          "title": "请求标识",
+          "type": "uuid",
+          "required": true
+        }
+      ],
+      "feature": null
+    },
+    "dylib_build_status": {
+      "title": "查询验证库状态",
+      "mutation": false,
+      "danger": false,
+      "fields": [
+        {
+          "key": "build_id",
+          "title": "任务编号",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "feature": null
+    },
+    "dylib_download": {
+      "title": "下载验证库",
+      "mutation": false,
+      "danger": false,
+      "fields": [
+        {
+          "key": "build_id",
+          "title": "任务编号",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "feature": null
+    },
+    "card_maint_stats": {
+      "title": "卡密维护统计",
+      "mutation": false,
+      "danger": false,
+      "fields": [],
+      "feature": null
+    },
+    "agent_list": {
+      "title": "代理列表",
+      "mutation": false,
+      "danger": false,
+      "fields": [],
+      "feature": null,
+      "result_rows_key": "agents"
+    },
+    "balance_cards": {
+      "title": "余额充值卡",
+      "mutation": false,
+      "danger": false,
+      "fields": [
+        {
+          "key": "q",
+          "title": "搜索",
+          "type": "text"
+        },
+        {
+          "key": "status",
+          "title": "充值卡状态",
+          "type": "select",
+          "options": [
+            {
+              "value": "",
+              "label": "全部"
+            },
+            {
+              "value": "unused",
+              "label": "未使用"
+            },
+            {
+              "value": "used",
+              "label": "已使用"
+            },
+            {
+              "value": "disabled",
+              "label": "已停用"
+            },
+            {
+              "value": "expired",
+              "label": "已过期"
+            }
+          ]
+        },
+        {
+          "key": "page",
+          "title": "页码",
+          "type": "int",
+          "default": 1
+        }
+      ],
+      "feature": null,
+      "result_rows_key": "cards"
+    },
+    "balance_card_generate": {
+      "title": "生成余额充值卡",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "amount",
+          "title": "面额",
+          "type": "decimal",
+          "required": true
+        },
+        {
+          "key": "count",
+          "title": "数量",
+          "type": "int",
+          "default": 1,
+          "required": true
+        },
+        {
+          "key": "expires_at",
+          "title": "到期时间",
+          "type": "date"
+        },
+        {
+          "key": "note",
+          "title": "备注",
+          "type": "longtext"
+        },
+        {
+          "key": "request_id",
+          "title": "请求标识",
+          "type": "uuid",
+          "required": true
+        }
+      ],
+      "feature": null
+    },
+    "balance_card_codes": {
+      "title": "查看选中充值卡卡号",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "ids",
+          "title": "选中的记录编号",
+          "type": "array",
+          "required": true,
+          "selection": true,
+          "help": "可从列表勾选；每行一个编号，一次最多 200 条。"
+        }
+      ],
+      "feature": null
+    },
+    "balance_card_toggle": {
+      "title": "启用或停用充值卡",
+      "mutation": true,
+      "danger": true,
+      "fields": [
+        {
+          "key": "id",
+          "title": "记录编号",
+          "type": "int",
+          "required": true,
+          "row_key": "id"
+        },
+        {
+          "key": "enabled",
+          "title": "状态",
+          "type": "bool",
+          "required": true,
+          "options": [
+            {
+              "value": 1,
+              "label": "启用"
+            },
+            {
+              "value": 0,
+              "label": "停用"
+            }
+          ],
+          "row_key": "enabled"
+        }
+      ],
+      "feature": null
+    },
+    "agent_create": {
+      "title": "创建代理",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "username",
+          "title": "代理账号",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "password",
+          "title": "初始密码",
+          "type": "password",
+          "required": true
+        },
+        {
+          "key": "level",
+          "title": "代理等级",
+          "type": "select",
+          "default": 1,
+          "options": [
+            {
+              "value": 1,
+              "label": "一级代理"
+            },
+            {
+              "value": 2,
+              "label": "二级代理"
+            },
+            {
+              "value": 3,
+              "label": "三级代理"
+            }
+          ]
+        },
+        {
+          "key": "parent_id",
+          "title": "上级代理（0 为无上级）",
+          "type": "int",
+          "default": 0
+        },
+        {
+          "key": "permissions",
+          "title": "制卡与管理权限",
+          "type": "permissions",
+          "required": true,
+          "default": {
+            "version": 2,
+            "app_durations": {},
+            "can_delete": false,
+            "can_unbind": false,
+            "max_batch": 1
+          }
+        },
+        {
+          "key": "note",
+          "title": "备注",
+          "type": "longtext"
+        }
+      ],
+      "feature": null
+    },
+    "agent_recharge": {
+      "title": "调整代理余额",
+      "mutation": true,
+      "danger": true,
+      "fields": [
+        {
+          "key": "agent_id",
+          "title": "代理",
+          "type": "select",
+          "source": "agents",
+          "required": true,
+          "row_key": "id"
+        },
+        {
+          "key": "amount",
+          "title": "调整金额",
+          "type": "decimal",
+          "required": true,
+          "help": "正数充值，负数扣减，最多两位小数。"
+        },
+        {
+          "key": "note",
+          "title": "备注",
+          "type": "longtext"
+        },
+        {
+          "key": "request_id",
+          "title": "请求标识",
+          "type": "uuid",
+          "required": true
+        }
+      ],
+      "feature": null
+    },
+    "agent_update": {
+      "title": "编辑代理",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "agent_id",
+          "title": "代理",
+          "type": "select",
+          "source": "agents",
+          "required": true,
+          "row_key": "id"
+        },
+        {
+          "key": "enabled",
+          "title": "启用",
+          "type": "bool",
+          "default": true
+        },
+        {
+          "key": "note",
+          "title": "备注",
+          "type": "longtext"
+        },
+        {
+          "key": "password",
+          "title": "新密码",
+          "type": "password",
+          "help": "留空保留现有密码。"
+        },
+        {
+          "key": "permissions",
+          "title": "制卡与管理权限",
+          "type": "permissions"
+        }
+      ],
+      "feature": null,
+      "prefill_operation": "agent_detail",
+      "prefill_params": {
+        "agent_id": "$row.id"
+      },
+      "prefill_result_key": "agent"
+    },
+    "agent_wallet_logs": {
+      "title": "代理余额流水",
+      "mutation": false,
+      "danger": false,
+      "fields": [
+        {
+          "key": "agent_id",
+          "title": "代理",
+          "type": "select",
+          "source": "agents",
+          "required": true,
+          "row_key": "id"
+        }
+      ],
+      "feature": null,
+      "result_rows_key": "logs"
+    },
+    "agent_pricing": {
+      "title": "代理价格",
+      "mutation": false,
+      "danger": false,
+      "fields": [
+        {
+          "key": "agent_id",
+          "title": "代理（0 为平台统一价）",
+          "type": "int",
+          "default": 0
+        }
+      ],
+      "feature": null
+    },
+    "agent_pricing_save": {
+      "title": "设置代理价格",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "agent_id",
+          "title": "代理（0 为平台统一价）",
+          "type": "int",
+          "default": 0
+        },
+        {
+          "key": "app_id",
+          "title": "应用",
+          "type": "select",
+          "source": "apps",
+          "required": true,
+          "row_key": "app_id"
+        },
+        {
+          "key": "type",
+          "title": "卡种",
+          "type": "select",
+          "required": true,
+          "options": [
+            {
+              "value": 1,
+              "label": "1 小时"
+            },
+            {
+              "value": 2,
+              "label": "1 天"
+            },
+            {
+              "value": 3,
+              "label": "7 天"
+            },
+            {
+              "value": 4,
+              "label": "30 天"
+            },
+            {
+              "value": 5,
+              "label": "90 天"
+            },
+            {
+              "value": 6,
+              "label": "365 天"
+            },
+            {
+              "value": 7,
+              "label": "永久"
+            },
+            {
+              "value": 8,
+              "label": "自定义"
+            }
+          ]
+        },
+        {
+          "key": "price",
+          "title": "价格",
+          "type": "decimal",
+          "help": "留空清除专属价格并恢复继承；金额为 0 表示免费。"
+        }
+      ],
+      "feature": null
+    },
+    "agent_delete": {
+      "title": "删除代理",
+      "mutation": true,
+      "danger": true,
+      "fields": [
+        {
+          "key": "agent_id",
+          "title": "代理",
+          "type": "select",
+          "source": "agents",
+          "required": true,
+          "row_key": "id"
+        }
+      ],
+      "feature": null
+    },
+    "agent_records": {
+      "title": "制卡与充值记录",
+      "mutation": false,
+      "danger": false,
+      "fields": [
+        {
+          "key": "agent_id",
+          "title": "代理",
+          "type": "select",
+          "source": "agents",
+          "required": false
+        },
+        {
+          "key": "type",
+          "title": "记录类型",
+          "type": "select",
+          "options": [
+            {
+              "value": "",
+              "label": "全部"
+            },
+            {
+              "value": "make_card",
+              "label": "制卡消费"
+            },
+            {
+              "value": "recharge",
+              "label": "余额充值"
+            },
+            {
+              "value": "recharge_card",
+              "label": "充值卡充值"
+            },
+            {
+              "value": "develop",
+              "label": "发展下级"
+            },
+            {
+              "value": "admin_adjust",
+              "label": "后台调整"
+            }
+          ]
+        },
+        {
+          "key": "page",
+          "title": "页码",
+          "type": "int",
+          "default": 1
+        }
+      ],
+      "feature": null,
+      "result_rows_key": "records"
+    },
+    "agent_card_stats": {
+      "title": "代理卡密统计",
+      "mutation": false,
+      "danger": false,
+      "fields": [
+        {
+          "key": "from",
+          "title": "开始时间",
+          "type": "date",
+          "help": "Unix秒；留空默认近30天。"
+        },
+        {
+          "key": "to",
+          "title": "结束时间",
+          "type": "date",
+          "help": "Unix秒；查询包含结束秒，留空默认现在。"
+        }
+      ],
+      "feature": null,
+      "result_rows_key": "rows"
+    },
+    "agent_freeze_cards": {
+      "title": "冻结或解冻代理卡密",
+      "mutation": true,
+      "danger": true,
+      "fields": [
+        {
+          "key": "agent_id",
+          "title": "代理",
+          "type": "select",
+          "source": "agents",
+          "required": true,
+          "row_key": "id"
+        },
+        {
+          "key": "freeze",
+          "title": "冻结卡密时长",
+          "type": "bool",
+          "default": true
+        }
+      ],
+      "feature": null
+    },
+    "card_purge_expired": {
+      "title": "清理过期卡密",
+      "mutation": true,
+      "danger": true,
+      "fields": [
+        {
+          "key": "commit",
+          "title": "确认正式清理",
+          "type": "bool",
+          "default": false,
+          "help": "先关闭预览数量，确认后再开启执行。"
+        }
+      ],
+      "feature": null
+    },
+    "apps": {
+      "title": "应用列表",
+      "mutation": false,
+      "danger": false,
+      "fields": [
+        {
+          "key": "include_deleted",
+          "title": "应用范围",
+          "type": "select",
+          "default": "0",
+          "options": [
+            {
+              "value": "0",
+              "label": "正常应用"
+            },
+            {
+              "value": "1",
+              "label": "包括已删除（可恢复）"
+            }
+          ],
+          "help": "已删除应用保留原记录，可从行操作恢复。"
+        }
+      ],
+      "feature": null
+    },
+    "app_lifecycle": {
+      "title": "删除或恢复应用",
+      "mutation": true,
+      "danger": true,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "应用",
+          "type": "select",
+          "source": "apps",
+          "required": true,
+          "row_key": "id"
+        },
+        {
+          "key": "operation",
+          "title": "操作",
+          "type": "select",
+          "required": true,
+          "options": [
+            {
+              "value": "delete",
+              "label": "删除应用"
+            },
+            {
+              "value": "restore",
+              "label": "恢复应用"
+            }
+          ]
+        }
+      ],
+      "feature": null
+    },
+    "binary_integrity_overview": {
+      "title": "安全基线总览",
+      "mutation": false,
+      "danger": false,
+      "fields": [],
+      "feature": "binary_integrity"
+    },
+    "app_config": {
+      "title": "导出配置详情",
+      "mutation": false,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        }
+      ],
+      "feature": null
+    },
+    "license_code": {
+      "title": "查看完整卡密",
+      "mutation": false,
+      "danger": false,
+      "fields": [
+        {
+          "key": "id",
+          "title": "记录编号",
+          "type": "int",
+          "required": true,
+          "row_key": "id"
+        }
+      ],
+      "feature": null
+    },
+    "app_save": {
+      "title": "创建或编辑应用",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "id",
+          "title": "现有应用编号",
+          "type": "text",
+          "row_key": "id",
+          "help": "创建应用时留空；从详情编辑时自动带入。"
+        },
+        {
+          "key": "code",
+          "title": "应用标识",
+          "type": "text",
+          "required": true,
+          "help": "2–18 位数字，创建后不可更改。"
+        },
+        {
+          "key": "name",
+          "title": "应用名称",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "api_url",
+          "title": "验证接口 HTTPS 地址",
+          "type": "text",
+          "required": true,
+          "help": "站点域名/IP 或完整 /10086/api.php 地址。"
+        },
+        {
+          "key": "app_version",
+          "title": "软件版本",
+          "type": "text",
+          "default": "1.0",
+          "required": true
+        },
+        {
+          "key": "card_length",
+          "title": "卡密长度",
+          "type": "int",
+          "default": 15,
+          "required": true
+        },
+        {
+          "key": "enabled",
+          "title": "启用",
+          "type": "bool",
+          "default": true
+        },
+        {
+          "key": "license_mode",
+          "title": "授权模式",
+          "type": "select",
+          "default": "paid",
+          "options": [
+            {
+              "value": "paid",
+              "label": "卡密付费"
+            },
+            {
+              "value": "free",
+              "label": "免费"
+            },
+            {
+              "value": "limited_free",
+              "label": "限时免费"
+            }
+          ]
+        },
+        {
+          "key": "free_until",
+          "title": "限免截止时间",
+          "type": "free_duration",
+          "custom_value_key": "free_duration_value",
+          "custom_unit_key": "free_duration_unit",
+          "max_seconds": 315360000
+        },
+        {
+          "key": "announcement_enabled",
+          "title": "弹窗公告",
+          "type": "bool",
+          "row_key": "announcement.enabled",
+          "default": false
+        },
+        {
+          "key": "announcement_title",
+          "title": "公告标题",
+          "type": "text",
+          "row_key": "announcement.title"
+        },
+        {
+          "key": "announcement_content",
+          "title": "公告内容",
+          "type": "longtext",
+          "row_key": "announcement.content"
+        },
+        {
+          "key": "free_duration_value",
+          "title": "限免时长",
+          "type": "hidden"
+        },
+        {
+          "key": "free_duration_unit",
+          "title": "限免单位",
+          "type": "hidden",
+          "options": [
+            {
+              "value": "seconds",
+              "label": "秒"
+            },
+            {
+              "value": "minutes",
+              "label": "分钟"
+            },
+            {
+              "value": "hours",
+              "label": "小时"
+            },
+            {
+              "value": "days",
+              "label": "天"
+            },
+            {
+              "value": "weeks",
+              "label": "周"
+            },
+            {
+              "value": "months",
+              "label": "月（30天）"
+            },
+            {
+              "value": "years",
+              "label": "年（365天）"
+            }
+          ]
+        }
+      ],
+      "feature": null,
+      "prefill_operation": "app_detail",
+      "prefill_params": {
+        "app_id": "$row.id"
+      },
+      "prefill_result_key": "app"
+    },
+    "generate": {
+      "title": "生成卡密",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "应用",
+          "type": "select",
+          "source": "apps",
+          "required": true,
+          "row_key": "app_id"
+        },
+        {
+          "key": "count",
+          "title": "生成数量",
+          "type": "int",
+          "default": 1,
+          "required": true
+        },
+        {
+          "key": "duration_seconds",
+          "title": "授权时长",
+          "type": "duration",
+          "default": 86400,
+          "options": [
+            {
+              "value": 3600,
+              "label": "1 小时"
+            },
+            {
+              "value": 86400,
+              "label": "1 天"
+            },
+            {
+              "value": 604800,
+              "label": "7 天"
+            },
+            {
+              "value": 2592000,
+              "label": "30 天"
+            },
+            {
+              "value": 7776000,
+              "label": "90 天"
+            },
+            {
+              "value": 31536000,
+              "label": "365 天"
+            },
+            {
+              "value": 0,
+              "label": "永久"
+            }
+          ],
+          "max_seconds": 315360000,
+          "help": "可选固定时长或自定义正整数与单位，最长10年；0表示永久。",
+          "custom_value_key": "duration_value",
+          "custom_unit_key": "duration_unit"
+        },
+        {
+          "key": "note",
+          "title": "备注",
+          "type": "longtext"
+        },
+        {
+          "key": "duration_value",
+          "title": "自定义时长",
+          "type": "hidden"
+        },
+        {
+          "key": "duration_unit",
+          "title": "时长单位",
+          "type": "hidden",
+          "options": [
+            {
+              "value": "seconds",
+              "label": "秒"
+            },
+            {
+              "value": "minutes",
+              "label": "分钟"
+            },
+            {
+              "value": "hours",
+              "label": "小时"
+            },
+            {
+              "value": "days",
+              "label": "天"
+            },
+            {
+              "value": "weeks",
+              "label": "周"
+            },
+            {
+              "value": "months",
+              "label": "月（30天）"
+            },
+            {
+              "value": "years",
+              "label": "年（365天）"
+            }
+          ]
+        }
+      ],
+      "feature": null
+    },
+    "card_import": {
+      "title": "导入卡密",
+      "mutation": true,
+      "danger": true,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "应用",
+          "type": "select",
+          "source": "apps",
+          "required": true,
+          "row_key": "app_id"
+        },
+        {
+          "key": "mode",
+          "title": "运行模式",
+          "type": "select",
+          "default": "dated",
+          "options": [
+            {
+              "value": "unused",
+              "label": "未激活卡密"
+            },
+            {
+              "value": "dated",
+              "label": "保留原到期时间"
+            }
+          ]
+        },
+        {
+          "key": "duration_seconds",
+          "title": "授权时长",
+          "type": "duration",
+          "default": 86400,
+          "options": [
+            {
+              "value": 3600,
+              "label": "1 小时"
+            },
+            {
+              "value": 86400,
+              "label": "1 天"
+            },
+            {
+              "value": 604800,
+              "label": "7 天"
+            },
+            {
+              "value": 2592000,
+              "label": "30 天"
+            },
+            {
+              "value": 7776000,
+              "label": "90 天"
+            },
+            {
+              "value": 31536000,
+              "label": "365 天"
+            },
+            {
+              "value": 0,
+              "label": "永久"
+            }
+          ],
+          "max_seconds": 315360000,
+          "help": "可选固定时长或自定义正整数与单位，最长10年；0表示永久。",
+          "visible_when": {
+            "mode": "unused"
+          }
+        },
+        {
+          "key": "text",
+          "title": "卡密文本",
+          "type": "longtext",
+          "required": true,
+          "help": "未激活卡每行一个卡号；保留期限时每行：卡号 2027-12-31 18:00。"
+        },
+        {
+          "key": "note",
+          "title": "备注",
+          "type": "longtext"
+        },
+        {
+          "key": "commit",
+          "title": "正式写入",
+          "type": "hidden",
+          "default": false,
+          "help": "关闭时只校验与预览，不写入数据。"
+        }
+      ],
+      "feature": null,
+      "ui_flow": "card_import_preview_confirm"
+    },
+    "app_update_policy": {
+      "title": "版本更新策略",
+      "mutation": false,
+      "danger": false,
+      "fields": [],
+      "feature": null
+    },
+    "app_update_policy_save": {
+      "title": "保存强制更新策略",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        },
+        {
+          "key": "force_update",
+          "title": "强制更新",
+          "type": "bool",
+          "required": false
+        }
+      ],
+      "feature": null
+    },
+    "auto_ban_policy": {
+      "title": "自动封禁策略",
+      "mutation": false,
+      "danger": false,
+      "fields": [],
+      "feature": "binary_integrity"
+    },
+    "auto_ban_policy_save": {
+      "title": "保存自动封禁策略",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        },
+        {
+          "key": "auto_ban",
+          "title": "自动封禁",
+          "type": "bool",
+          "required": false
+        }
+      ],
+      "feature": "binary_integrity"
+    },
+    "module_whitelist": {
+      "title": "注入模块白名单",
+      "mutation": false,
+      "danger": false,
+      "fields": [],
+      "feature": null
+    },
+    "module_whitelist_save": {
+      "title": "保存模块白名单",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        },
+        {
+          "key": "whitelist",
+          "title": "模块白名单",
+          "type": "array",
+          "required": false
+        }
+      ],
+      "feature": null
+    },
+    "security_state": {
+      "title": "后台安全设置",
+      "mutation": false,
+      "danger": false,
+      "fields": [],
+      "feature": null
+    },
+    "security_save": {
+      "title": "保存后台安全",
+      "mutation": true,
+      "danger": true,
+      "fields": [
+        {
+          "key": "login_ip_whitelist",
+          "title": "登录 IP 白名单",
+          "type": "array",
+          "help": "每行一个 IP；留空表示不限制。"
+        },
+        {
+          "key": "second_password",
+          "title": "二级密码",
+          "type": "password",
+          "help": "留空保持不变；使用单独的关闭按钮关闭，不需要输入特殊指令。",
+          "reset_value": "__CLEAR__",
+          "reset_title": "关闭二级密码"
+        },
+        {
+          "key": "access_key",
+          "title": "后台访问密钥",
+          "type": "password",
+          "help": "留空保持不变；使用单独的关闭按钮关闭，不需要输入特殊指令。",
+          "reset_value": "__CLEAR__",
+          "reset_title": "关闭访问密钥"
+        }
+      ],
+      "feature": null,
+      "prefill_operation": "security_state",
+      "prefill_params": {}
+    },
+    "admin_password_change": {
+      "title": "修改管理员密码",
+      "mutation": true,
+      "danger": true,
+      "fields": [
+        {
+          "key": "current_password",
+          "title": "当前密码",
+          "type": "password",
+          "required": true
+        },
+        {
+          "key": "new_password",
+          "title": "新密码",
+          "type": "password",
+          "required": true
+        }
+      ],
+      "feature": "password_change"
+    },
+    "license_search": {
+      "title": "批量搜索卡密",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "应用",
+          "type": "select",
+          "source": "apps",
+          "required": false,
+          "row_key": "app_id",
+          "help": "留空查询全部应用。"
+        },
+        {
+          "key": "search_field",
+          "title": "搜索字段",
+          "type": "select",
+          "default": "code",
+          "options": [
+            {
+              "value": "code",
+              "label": "完整卡密"
+            },
+            {
+              "value": "device",
+              "label": "设备标识"
+            },
+            {
+              "value": "id",
+              "label": "卡密编号"
+            }
+          ]
+        },
+        {
+          "key": "search_values",
+          "title": "搜索内容",
+          "type": "array",
+          "required": true,
+          "help": "每行一项，最多 200 项。"
+        },
+        {
+          "key": "page",
+          "title": "页码",
+          "type": "int",
+          "default": 1
+        }
+      ],
+      "feature": null,
+      "result_rows_key": "items"
+    },
+    "license_batch": {
+      "title": "批量管理卡密",
+      "mutation": true,
+      "danger": true,
+      "fields": [
+        {
+          "key": "ids",
+          "title": "选中的记录编号",
+          "type": "array",
+          "required": true,
+          "selection": true,
+          "help": "可从列表勾选；每行一个编号，一次最多 200 条。"
+        },
+        {
+          "key": "operation",
+          "title": "操作",
+          "type": "select",
+          "required": true,
+          "options": [
+            {
+              "value": "disable",
+              "label": "停用"
+            },
+            {
+              "value": "restore",
+              "label": "恢复已删除卡密"
+            },
+            {
+              "value": "delete",
+              "label": "删除"
+            },
+            {
+              "value": "freeze",
+              "label": "冻结时长"
+            },
+            {
+              "value": "unfreeze",
+              "label": "解冻时长"
+            }
+          ]
+        }
+      ],
+      "feature": null
+    },
+    "app_maintenance": {
+      "title": "应用维护",
+      "mutation": true,
+      "danger": true,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "应用",
+          "type": "select",
+          "source": "apps",
+          "required": true,
+          "row_key": "id"
+        },
+        {
+          "key": "enabled",
+          "title": "暂停服务并保留剩余时长",
+          "type": "bool",
+          "default": false,
+          "row_key": "maintenance.enabled"
+        }
+      ],
+      "feature": null
+    },
+    "device_blacklist": {
+      "title": "设备黑名单",
+      "mutation": false,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "应用",
+          "type": "select",
+          "source": "apps",
+          "required": false,
+          "row_key": "app_id",
+          "help": "留空查询全部应用。"
+        },
+        {
+          "key": "q",
+          "title": "搜索设备",
+          "type": "text"
+        },
+        {
+          "key": "page",
+          "title": "页码",
+          "type": "int",
+          "default": 1
+        }
+      ],
+      "feature": null,
+      "result_rows_key": "items"
+    },
+    "blacklist_save": {
+      "title": "加入设备黑名单",
+      "mutation": true,
+      "danger": true,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "应用",
+          "type": "select",
+          "source": "apps",
+          "required": true,
+          "row_key": "app_id"
+        },
+        {
+          "key": "device_id",
+          "title": "作者设备标识",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "note",
+          "title": "备注",
+          "type": "longtext"
+        }
+      ],
+      "feature": null
+    },
+    "blacklist_remove": {
+      "title": "移出设备黑名单",
+      "mutation": true,
+      "danger": true,
+      "fields": [
+        {
+          "key": "id",
+          "title": "记录编号",
+          "type": "int",
+          "required": true,
+          "row_key": "id"
+        }
+      ],
+      "feature": null
+    },
+    "devices": {
+      "title": "在线设备",
+      "mutation": false,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "应用",
+          "type": "select",
+          "source": "apps",
+          "required": false,
+          "row_key": "app_id",
+          "help": "留空查询全部应用。"
+        },
+        {
+          "key": "q",
+          "title": "搜索设备",
+          "type": "text"
+        },
+        {
+          "key": "page",
+          "title": "页码",
+          "type": "int",
+          "default": 1
+        }
+      ],
+      "feature": null,
+      "result_rows_key": "items"
+    },
+    "remote_value_batch_preview": {
+      "title": "预览批量参数操作",
+      "mutation": false,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        },
+        {
+          "key": "operation",
+          "title": "操作",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "feature": null
+    },
+    "remote_value_batch": {
+      "title": "确认批量参数操作",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        },
+        {
+          "key": "operation",
+          "title": "操作",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "confirm_app_id",
+          "title": "确认所属应用",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "selection_token",
+          "title": "预览确认 Token",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "feature": null
+    },
+    "remote_values": {
+      "title": "云端参数",
+      "mutation": false,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": false,
+          "source": "apps",
+          "row_key": "app_id",
+          "help": "留空查询全部应用。"
+        },
+        {
+          "key": "status",
+          "title": "状态",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "q",
+          "title": "搜索",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "page",
+          "title": "页码",
+          "type": "int",
+          "required": false
+        }
+      ],
+      "feature": null
+    },
+    "remote_value_save": {
+      "title": "保存云端参数",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "id",
+          "title": "记录 ID",
+          "type": "int",
+          "required": false
+        },
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        },
+        {
+          "key": "key",
+          "title": "参数名称",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "value_type",
+          "title": "参数类型",
+          "type": "select",
+          "required": false,
+          "options": [
+            {
+              "value": "text",
+              "label": "文本"
+            },
+            {
+              "value": "json",
+              "label": "JSON数据"
+            },
+            {
+              "value": "by_version",
+              "label": "按版本返回数据"
+            }
+          ],
+          "default": "text"
+        },
+        {
+          "key": "requires_auth",
+          "title": "需要授权",
+          "type": "bool",
+          "required": false,
+          "default": true,
+          "help": "所有云端参数均需授权，服务端始终强制校验。"
+        },
+        {
+          "key": "value",
+          "title": "value",
+          "type": "longtext",
+          "required": false
+        },
+        {
+          "key": "enabled",
+          "title": "启用",
+          "type": "bool",
+          "required": false
+        }
+      ],
+      "feature": null
+    },
+    "remote_value_update": {
+      "title": "启用、停用或恢复参数",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "id",
+          "title": "记录 ID",
+          "type": "int",
+          "required": false
+        },
+        {
+          "key": "operation",
+          "title": "操作",
+          "type": "select",
+          "required": false,
+          "options": [
+            {
+              "value": "enable",
+              "label": "启用"
+            },
+            {
+              "value": "disable",
+              "label": "停用"
+            },
+            {
+              "value": "delete",
+              "label": "删除"
+            },
+            {
+              "value": "restore",
+              "label": "恢复"
+            }
+          ]
+        }
+      ],
+      "feature": null
+    },
+    "guard_integrity": {
+      "title": "守卫指纹",
+      "mutation": false,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        }
+      ],
+      "feature": "binary_integrity"
+    },
+    "guard_integrity_save": {
+      "title": "保存守卫策略",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        },
+        {
+          "key": "expected_revision",
+          "title": "当前策略修订号",
+          "type": "int",
+          "required": true,
+          "row_key": "revision"
+        },
+        {
+          "key": "mode",
+          "title": "运行模式",
+          "type": "select",
+          "required": false,
+          "options": [
+            {
+              "value": "off",
+              "label": "关闭"
+            },
+            {
+              "value": "observe",
+              "label": "观察"
+            },
+            {
+              "value": "enforce",
+              "label": "仅允许批准版本"
+            }
+          ],
+          "default": "observe"
+        },
+        {
+          "key": "approved_ids",
+          "title": "批准的记录 ID",
+          "type": "array",
+          "required": false,
+          "row_key": "approved_ids",
+          "selection": false
+        },
+        {
+          "key": "manual_release",
+          "title": "手工发布测量",
+          "type": "object",
+          "required": false
+        }
+      ],
+      "feature": "binary_integrity",
+      "prefill_operation": "guard_integrity",
+      "prefill_params": {
+        "app_id": "$context.app_id"
+      }
+    },
+    "guard_integrity_capture": {
+      "title": "作者设备基线采集",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        },
+        {
+          "key": "expected_revision",
+          "title": "当前策略修订号",
+          "type": "int",
+          "required": true,
+          "row_key": "revision"
+        },
+        {
+          "key": "operation",
+          "title": "操作",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "device_id",
+          "title": "作者设备标识",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "key_id",
+          "title": "作者设备私钥指纹",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "feature": "binary_integrity",
+      "prefill_operation": "guard_integrity",
+      "prefill_params": {
+        "app_id": "$context.app_id"
+      }
+    },
+    "guard_integrity_confirm": {
+      "title": "确认守卫基线",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        },
+        {
+          "key": "expected_revision",
+          "title": "当前策略修订号",
+          "type": "int",
+          "required": true,
+          "row_key": "revision"
+        },
+        {
+          "key": "enable_enforce",
+          "title": "明确启用拦截",
+          "type": "bool",
+          "required": false
+        }
+      ],
+      "feature": "binary_integrity",
+      "prefill_operation": "guard_integrity",
+      "prefill_params": {
+        "app_id": "$context.app_id"
+      }
+    },
+    "guard_integrity_release_delete": {
+      "title": "删除守卫历史指纹",
+      "mutation": true,
+      "danger": true,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        },
+        {
+          "key": "expected_revision",
+          "title": "当前策略修订号",
+          "type": "int",
+          "required": true,
+          "row_key": "revision"
+        },
+        {
+          "key": "operation",
+          "title": "操作",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "release_id",
+          "title": "发布记录 ID",
+          "type": "int",
+          "required": false
+        },
+        {
+          "key": "allow_approved",
+          "title": "允许删除已批准记录",
+          "type": "bool",
+          "required": false
+        }
+      ],
+      "feature": "binary_integrity",
+      "prefill_operation": "guard_integrity",
+      "prefill_params": {
+        "app_id": "$context.app_id"
+      }
+    },
+    "integrity_update_begin": {
+      "title": "开始版本更新",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        },
+        {
+          "key": "expected_revision",
+          "title": "当前策略修订号",
+          "type": "int",
+          "required": true
+        }
+      ],
+      "feature": "binary_integrity"
+    },
+    "binary_integrity": {
+      "title": "文件哈希",
+      "mutation": false,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        }
+      ],
+      "feature": "binary_integrity"
+    },
+    "binary_integrity_capture": {
+      "title": "采集文件基线",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        },
+        {
+          "key": "expected_revision",
+          "title": "当前策略修订号",
+          "type": "int",
+          "required": true,
+          "row_key": "revision"
+        },
+        {
+          "key": "operation",
+          "title": "操作",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "device_id",
+          "title": "作者设备标识",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "key_id",
+          "title": "作者设备私钥指纹",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "feature": "binary_integrity",
+      "prefill_operation": "binary_integrity",
+      "prefill_params": {
+        "app_id": "$context.app_id"
+      }
+    },
+    "integrity_baseline_confirm": {
+      "title": "确认文件基线",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        },
+        {
+          "key": "expected_revision",
+          "title": "当前策略修订号",
+          "type": "int",
+          "required": true
+        },
+        {
+          "key": "expected_guard_revision",
+          "title": "守卫策略修订号",
+          "type": "int",
+          "required": true
+        },
+        {
+          "key": "enable_enforce",
+          "title": "明确启用拦截",
+          "type": "bool",
+          "required": false
+        }
+      ],
+      "feature": "binary_integrity"
+    },
+    "binary_integrity_save": {
+      "title": "保存文件哈希策略",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        },
+        {
+          "key": "mode",
+          "title": "运行模式",
+          "type": "select",
+          "required": false,
+          "options": [
+            {
+              "value": "off",
+              "label": "关闭"
+            },
+            {
+              "value": "observe",
+              "label": "观察"
+            },
+            {
+              "value": "enforce",
+              "label": "仅允许批准版本"
+            }
+          ],
+          "default": "observe"
+        },
+        {
+          "key": "expected_revision",
+          "title": "当前策略修订号",
+          "type": "int",
+          "required": true,
+          "row_key": "revision"
+        },
+        {
+          "key": "approved_ids",
+          "title": "批准的记录 ID",
+          "type": "array",
+          "required": false,
+          "row_key": "approved_ids",
+          "selection": false
+        },
+        {
+          "key": "manual_release",
+          "title": "手工发布测量",
+          "type": "object",
+          "required": false
+        }
+      ],
+      "feature": "binary_integrity",
+      "prefill_operation": "binary_integrity",
+      "prefill_params": {
+        "app_id": "$context.app_id"
+      }
+    },
+    "binary_integrity_release_delete": {
+      "title": "删除文件基线记录",
+      "mutation": true,
+      "danger": true,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        },
+        {
+          "key": "expected_revision",
+          "title": "当前策略修订号",
+          "type": "int",
+          "required": true,
+          "row_key": "revision"
+        },
+        {
+          "key": "release_id",
+          "title": "发布记录 ID",
+          "type": "int",
+          "required": false
+        },
+        {
+          "key": "allow_approved",
+          "title": "允许删除已批准记录",
+          "type": "bool",
+          "required": false
+        }
+      ],
+      "feature": "binary_integrity",
+      "prefill_operation": "binary_integrity",
+      "prefill_params": {
+        "app_id": "$context.app_id"
+      }
+    },
+    "binary_integrity_ci_key_save": {
+      "title": "设置 CI 公钥",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        },
+        {
+          "key": "expected_revision",
+          "title": "当前策略修订号",
+          "type": "int",
+          "required": true,
+          "row_key": "revision"
+        },
+        {
+          "key": "operation",
+          "title": "操作",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "public_key_pem",
+          "title": "CI 公钥 PEM",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "feature": "binary_integrity",
+      "prefill_operation": "binary_integrity",
+      "prefill_params": {
+        "app_id": "$context.app_id"
+      }
+    },
+    "binary_integrity_ci_import": {
+      "title": "导入签名 CI 清单",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        },
+        {
+          "key": "expected_revision",
+          "title": "当前策略修订号",
+          "type": "int",
+          "required": true,
+          "row_key": "revision"
+        },
+        {
+          "key": "envelope",
+          "title": "签名 CI 清单",
+          "type": "object",
+          "required": false,
+          "default": {}
+        }
+      ],
+      "feature": "binary_integrity",
+      "prefill_operation": "binary_integrity",
+      "prefill_params": {
+        "app_id": "$context.app_id"
+      }
+    },
+    "trust_policy": {
+      "title": "服务器证书保护",
+      "mutation": false,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        }
+      ],
+      "feature": null
+    },
+    "trust_policy_probe": {
+      "title": "检测服务器证书",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        }
+      ],
+      "feature": null,
+      "prefill_operation": "trust_policy",
+      "prefill_params": {
+        "app_id": "$context.app_id"
+      }
+    },
+    "trust_policy_save": {
+      "title": "批准并保存证书",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        },
+        {
+          "key": "expected_revision",
+          "title": "当前策略修订号",
+          "type": "int",
+          "required": true,
+          "row_key": "revision"
+        },
+        {
+          "key": "enabled",
+          "title": "启用",
+          "type": "bool",
+          "required": false
+        },
+        {
+          "key": "keep_previous_as_backup",
+          "title": "保留旧公钥作备用",
+          "type": "bool",
+          "required": false,
+          "default": false
+        },
+        {
+          "key": "current_pin",
+          "title": "当前证书指纹",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "backup_pins",
+          "title": "备用证书指纹",
+          "type": "array",
+          "required": false
+        },
+        {
+          "key": "backup_public_keys",
+          "title": "备用证书公钥",
+          "type": "array",
+          "required": false
+        },
+        {
+          "key": "candidate_id",
+          "title": "检测结果 ID",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "feature": null,
+      "prefill_operation": "trust_policy",
+      "prefill_params": {
+        "app_id": "$context.app_id"
+      }
+    },
+    "cloud_function_auto_prepare": {
+      "title": "自动准备云函数",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        },
+        {
+          "key": "integration_id",
+          "title": "integration_id",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "feature": "cloud_functions"
+    },
+    "cloud_function_definition": {
+      "title": "云函数定义",
+      "mutation": false,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        },
+        {
+          "key": "function",
+          "title": "函数标识",
+          "type": "text",
+          "required": true,
+          "row_key": "name"
+        }
+      ],
+      "feature": "cloud_functions"
+    },
+    "cloud_function_definition_save": {
+      "title": "保存云函数定义",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        },
+        {
+          "key": "function",
+          "title": "函数标识",
+          "type": "text",
+          "required": false,
+          "row_key": "name"
+        },
+        {
+          "key": "title",
+          "title": "title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "description",
+          "title": "description",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "definition",
+          "title": "函数定义",
+          "type": "object",
+          "required": true,
+          "default": {}
+        },
+        {
+          "key": "expected_revision",
+          "title": "当前策略修订号",
+          "type": "int",
+          "required": true,
+          "row_key": "revision",
+          "default": 0
+        },
+        {
+          "key": "enabled",
+          "title": "启用",
+          "type": "bool",
+          "required": false,
+          "default": false
+        },
+        {
+          "key": "allow_free",
+          "title": "allow_free",
+          "type": "bool",
+          "required": false,
+          "default": false
+        }
+      ],
+      "feature": "cloud_functions",
+      "prefill_operation": "cloud_function_definition",
+      "prefill_params": {
+        "app_id": "$row.app_id",
+        "function": "$row.name"
+      }
+    },
+    "cloud_function_definition_delete": {
+      "title": "删除云函数定义",
+      "mutation": true,
+      "danger": true,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        },
+        {
+          "key": "function",
+          "title": "函数标识",
+          "type": "text",
+          "required": true,
+          "row_key": "name"
+        },
+        {
+          "key": "expected_revision",
+          "title": "当前策略修订号",
+          "type": "int",
+          "required": true
+        }
+      ],
+      "feature": "cloud_functions"
+    },
+    "cloud_function_definition_restore": {
+      "title": "恢复云函数定义",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        },
+        {
+          "key": "function",
+          "title": "函数标识",
+          "type": "text",
+          "required": true,
+          "row_key": "name"
+        },
+        {
+          "key": "expected_revision",
+          "title": "当前策略修订号",
+          "type": "int",
+          "required": true
+        }
+      ],
+      "feature": "cloud_functions"
+    },
+    "cloud_function_metadata": {
+      "title": "云函数接口信息",
+      "mutation": false,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        }
+      ],
+      "feature": "cloud_functions"
+    },
+    "cloud_functions": {
+      "title": "云函数列表",
+      "mutation": false,
+      "danger": false,
+      "fields": [],
+      "feature": "cloud_functions"
+    },
+    "cloud_function_save": {
+      "title": "保存云函数开关",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        },
+        {
+          "key": "function",
+          "title": "函数标识",
+          "type": "text",
+          "required": true,
+          "row_key": "name"
+        },
+        {
+          "key": "enabled",
+          "title": "启用",
+          "type": "bool",
+          "required": false,
+          "default": false
+        },
+        {
+          "key": "allow_free",
+          "title": "allow_free",
+          "type": "bool",
+          "required": false,
+          "default": false
+        }
+      ],
+      "feature": "cloud_functions"
+    },
+    "cloud_function_test": {
+      "title": "测试云函数",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        },
+        {
+          "key": "function",
+          "title": "函数标识",
+          "type": "text",
+          "required": true,
+          "row_key": "name"
+        },
+        {
+          "key": "args",
+          "title": "调用参数",
+          "type": "object",
+          "required": false,
+          "default": {}
+        }
+      ],
+      "feature": "cloud_functions"
+    },
+    "licenses": {
+      "title": "卡密列表",
+      "mutation": false,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "应用",
+          "type": "select",
+          "source": "apps",
+          "required": false,
+          "row_key": "app_id",
+          "help": "留空查询全部应用。"
+        },
+        {
+          "key": "q",
+          "title": "搜索卡密、设备或备注",
+          "type": "text"
+        },
+        {
+          "key": "status",
+          "title": "卡密状态",
+          "type": "select",
+          "options": [
+            {
+              "value": "",
+              "label": "全部"
+            },
+            {
+              "value": "unused",
+              "label": "未使用"
+            },
+            {
+              "value": "active",
+              "label": "已激活"
+            },
+            {
+              "value": "unbound",
+              "label": "待绑定"
+            },
+            {
+              "value": "disabled",
+              "label": "已停用"
+            },
+            {
+              "value": "frozen",
+              "label": "已冻结"
+            },
+            {
+              "value": "expired",
+              "label": "已过期"
+            },
+            {
+              "value": "deleted",
+              "label": "已删除"
+            }
+          ]
+        },
+        {
+          "key": "agent_id",
+          "title": "代理",
+          "type": "select",
+          "source": "agents",
+          "required": false
+        },
+        {
+          "key": "page",
+          "title": "页码",
+          "type": "int",
+          "default": 1
+        }
+      ],
+      "feature": null,
+      "result_rows_key": "items"
+    },
+    "license_update": {
+      "title": "修改卡密状态",
+      "mutation": true,
+      "danger": true,
+      "fields": [
+        {
+          "key": "id",
+          "title": "记录编号",
+          "type": "int",
+          "required": true,
+          "row_key": "id"
+        },
+        {
+          "key": "operation",
+          "title": "操作",
+          "type": "select",
+          "required": true,
+          "options": [
+            {
+              "value": "enable",
+              "label": "启用"
+            },
+            {
+              "value": "disable",
+              "label": "停用"
+            },
+            {
+              "value": "unbind",
+              "label": "解除绑定"
+            }
+          ]
+        }
+      ],
+      "feature": null,
+      "prefill_operation": "license_detail",
+      "prefill_params": {
+        "id": "$row.id"
+      },
+      "prefill_result_key": "license"
+    },
+    "logs": {
+      "title": "操作日志",
+      "mutation": false,
+      "danger": false,
+      "fields": [
+        {
+          "key": "page",
+          "title": "页码",
+          "type": "int",
+          "default": 1
+        }
+      ],
+      "feature": null,
+      "result_rows_key": "items"
+    },
+    "catalog": {
+      "title": "管理目录",
+      "mutation": false,
+      "danger": false,
+      "fields": [],
+      "feature": null
+    },
+    "app_config_download": {
+      "title": "下载完整 iOS 配置",
+      "mutation": false,
+      "danger": false,
+      "fields": [
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        }
+      ]
+    },
+    "integration_bundle_download": {
+      "title": "下载完整接入/混淆包",
+      "mutation": true,
+      "danger": false,
+      "fields": [
+        {
+          "key": "job_id",
+          "title": "任务 ID",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "text",
+          "required": true,
+          "source": "apps",
+          "row_key": "app_id"
+        },
+        {
+          "key": "engine",
+          "title": "任务类型",
+          "type": "select",
+          "required": true,
+          "options": [
+            {
+              "value": "one_click",
+              "label": "一键接入"
+            },
+            {
+              "value": "obfuscation",
+              "label": "混淆"
+            },
+            {
+              "value": "combined",
+              "label": "接入与混淆"
+            }
+          ]
+        },
+        {
+          "key": "integrity_enabled",
+          "title": "包含文件完整性保护",
+          "type": "bool",
+          "required": false,
+          "default": false
+        },
+        {
+          "key": "protection_id",
+          "title": "整套源码保护任务",
+          "type": "text"
+        }
+      ]
+    },
+    "integration_protection_create": {
+      "title": "保护最终业务与SDK",
+      "mutation": true,
+      "danger": false,
+      "feature": "obfuscation",
+      "fields": [
+        {
+          "key": "job_id",
+          "title": "原一键接入任务",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "app_id",
+          "title": "所属应用",
+          "type": "select",
+          "source": "apps",
+          "required": true
+        },
+        {
+          "key": "integrity_enabled",
+          "title": "包含文件完整性校验",
+          "type": "bool",
+          "default": false
+        },
+        {
+          "key": "idempotency_key",
+          "title": "保护任务重试标识",
+          "type": "uuid",
+          "required": true
+        }
+      ]
+    }
+  }
+}

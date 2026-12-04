@@ -1,0 +1,18 @@
+XLoad runtime loaders
+=====================
+
+Vendor: XLoad / phpXLoad
+Official product page: https://www.phpxload.com/
+Official runtime download page: https://www.phpxload.com/info.asp?ids=3
+Official installation guide: https://www.phpxload.com/info_view.asp?id=489
+
+Included files are the vendor-provided Linux NTS x86_64 runtime loaders for
+PHP 8.1 through PHP 8.6. They are redistributed unmodified; their original
+filenames, byte sizes and SHA-256 digests are recorded in loaders.sha256.
+
+The vendor download endpoint currently uses HTTP. This package deliberately
+does not download and execute a changing remote binary during customer setup;
+it installs only the byte-pinned offline asset shipped in the release package.
+
+Before commercial distribution, the distributor must retain any vendor license
+or redistribution permission required for these third-party runtime files.
