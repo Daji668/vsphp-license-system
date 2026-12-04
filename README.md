@@ -52,22 +52,24 @@ Self-hosted PHP license authentication and card-key verification system, with a 
 
 ## 下载
 
-请前往 [GitHub Releases](https://github.com/Daji668/vsphp-license-system/releases/latest) 下载 **免费卡密验证系统.zip**，或使用[官网发布页](https://vsphp.cn/download.html)。
+请前往 [GitHub Releases](https://github.com/Daji668/vsphp-license-system/releases/latest) 下载 **vsphp-license-system-2026.12.04.zip**，或使用[官网发布页](https://vsphp.cn/download.html)。
 
 本次 GitHub 发布包：
 
 | 项目 | 内容 |
 | --- | --- |
-| 文件名 | `免费卡密验证系统.zip` |
+| 文件名 | `vsphp-license-system-2026.12.04.zip` |
 | 文件大小 | 35,905,774 字节，约 34.24 MiB |
 | SHA-256 | `33f62110ea1735ccce912bd6c30997e929add9abec85c97ab4a82d7b27b2b2e1` |
+
+GitHub 附件采用 ASCII 英文文件名 `vsphp-license-system-2026.12.04.zip`，便于稳定下载与校验。它与原始分发文件 `免费卡密验证系统.zip` 的内容完全一致，仅文件名不同，SHA-256 相同。
 
 上述校验值对应本仓库此次发布的附件；官网下载的其他版本请以官网对应版本的校验值为准。
 
 Linux 校验命令：
 
 ```bash
-sha256sum '免费卡密验证系统.zip'
+sha256sum 'vsphp-license-system-2026.12.04.zip'
 ```
 
 ## 部署环境
